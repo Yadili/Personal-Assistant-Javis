@@ -1,0 +1,209 @@
+{"t": 0.0, "event": "config", "wall": 1797865138.8367848, "live_model": "gpt-live-1.2", "backend_model": "gpt-6.3-astra", "reasoning_effort": "low", "delegation": "responses", "agent_mode": "herdr", "tools": ["save_note", "create_agent", "list_agents", "view_agent", "steer_agent", "interrupt_agent", "send_keys", "delete_agent"], "rate": 48000, "target": "test card", "voice": false, "minutes": 5, "tool_specs": [{"name": "save_note", "description": "Save a short note about what is on screen or what the person said. Use it when asked to note, record or remember something.", "parameters": {"type": "object", "properties": {"text": {"type": "string", "description": "The note in one or two sentences."}}, "required": ["text"], "additionalProperties": false}, "returns": "{ saved: boolean; file: string }"}, {"name": "create_agent", "description": "Open a new pane in herdr and start work in it. Kind pi starts a pi coding agent that can work in code and operate apps on this Mac. Kind terminal runs one shell command. Returns right away.", "parameters": {"type": "object", "properties": {"name": {"type": "string", "description": "Short name of one word that is easy to say."}, "kind": {"type": "string", "enum": ["pi", "terminal"], "description": "pi for an agent, terminal for a shell command."}, "task": {"type": "string", "description": "For pi, the full request with every detail the person gave. For terminal, the exact shell command."}, "directory": {"type": ["string", "null"], "description": "Absolute project folder to work in, or null for a scratch folder."}}, "required": ["name", "kind", "task", "directory"], "additionalProperties": false}, "returns": "Agent"}, {"name": "list_agents", "description": "List every agent and terminal herdr knows, with status, kind, workspace and folder. This includes agents the person started by hand.", "parameters": {"type": "object", "properties": {}, "required": [], "additionalProperties": false}, "returns": "{ agents: Agent[] }"}, {"name": "view_agent", "description": "View one agent or terminal: status, what is on its screen and, for pi, its last message, recent actions and cost.", "parameters": {"type": "object", "properties": {"agent": {"type": "string", "description": "The agent's or terminal's name as the tools return it."}}, "required": ["agent"], "additionalProperties": false}, "returns": "AgentView"}, {"name": "steer_agent", "description": "Send an agent a new instruction, or run another command in a terminal. A working agent gets it before its next step. An idle agent starts a new run.", "parameters": {"type": "object", "properties": {"agent": {"type": "string", "description": "The agent's or terminal's name as the tools return it."}, "message": {"type": "string", "description": "The instruction, or the shell command for a terminal."}}, "required": ["agent", "message"], "additionalProperties": false}, "returns": "{ agent: string; delivery: string; status?: \"working\" }"}, {"name": "interrupt_agent", "description": "Stop an agent's current work or a terminal's running command now. The pane stays open and can be steered.", "parameters": {"type": "object", "properties": {"agent": {"type": "string", "description": "The agent's or terminal's name as the tools return it."}}, "required": ["agent"], "additionalProperties": false}, "returns": "Agent & { interrupted: true; pressed: string[]; note?: string }"}, {"name": "send_keys", "description": "Press keys in an agent's or terminal's pane, to answer a question on its screen or move in a menu.", "parameters": {"type": "object", "properties": {"agent": {"type": "string", "description": "The agent's or terminal's name as the tools return it."}, "keys": {"type": "array", "items": {"type": "string"}, "description": "Keys in order, such as enter, esc, tab, up, down, y, n, 1 or ctrl+c."}}, "required": ["agent", "keys"], "additionalProperties": false}, "returns": "{ agent: string; sent: string[] }"}, {"name": "delete_agent", "description": "Close the pane of an agent or terminal that was started by voice. Agents the person started by hand cannot be deleted here.", "parameters": {"type": "object", "properties": {"agent": {"type": "string", "description": "The agent's or terminal's name as the tools return it."}}, "required": ["agent"], "additionalProperties": false}, "returns": "{ agent: string; deleted: true; remaining: string[] }"}], "types": {"Agent": "{ agent: string; kind: \"pi\" | \"terminal\" | \"claude\" | \"codex\" | string; status: \"idle\" | \"working\" | \"blocked\" | \"done\" | \"unknown\"; workspace: string | null; directory: string; started_by_voice: boolean; title?: string; task?: string; seconds?: number }", "AgentView": "Agent & { screen: string; last_message?: string | null; recent_actions?: string[]; tool_calls?: number; cost_usd?: number; model?: string | null; error?: string | null; running?: string | null }"}}
+{"t": 0.743, "event": "session.started", "model": "gpt-live-1.2"}
+{"t": 3.514, "event": "prompt", "name": "question-1", "frames": 12}
+{"t": 4.771, "event": "session.input_transcript.delta", "delta": " Start an"}
+{"t": 5.233, "event": "session.input_transcript.delta", "delta": " agent"}
+{"t": 5.631, "event": "session.input_transcript.delta", "delta": " named"}
+{"t": 5.744, "event": "stats", "frames": 21, "samples": 243840}
+{"t": 6.074, "event": "session.input_transcript.delta", "delta": " Scout"}
+{"t": 6.682, "event": "session.input_transcript.delta", "delta": ". Its"}
+{"t": 6.813, "event": "session.input_transcript.delta", "delta": " task"}
+{"t": 7.083, "event": "session.input_transcript.delta", "delta": " is"}
+{"t": 7.272, "event": "session.input_transcript.delta", "delta": " to"}
+{"t": 7.36, "event": "session.input_transcript.delta", "delta": " run the"}
+{"t": 7.77, "event": "session.input_transcript.delta", "delta": " bash"}
+{"t": 8.22, "event": "session.input_transcript.delta", "delta": " command"}
+{"t": 8.311, "event": "session.input_transcript.delta", "delta": " echo"}
+{"t": 8.718, "event": "session.input_transcript.delta", "delta": " hello"}
+{"t": 9.162, "event": "session.input_transcript.delta", "delta": " world"}
+{"t": 9.571, "event": "session.input_transcript.delta", "delta": ", and"}
+{"t": 10.051, "event": "session.input_transcript.delta", "delta": " report"}
+{"t": 10.163, "event": "session.input_transcript.delta", "delta": " the"}
+{"t": 10.555, "event": "session.input_transcript.delta", "delta": " output"}
+{"t": 10.745, "event": "stats", "frames": 41, "samples": 483840}
+{"t": 10.749, "event": "session.delegation.created", "id": "item_ExZ8volRJg5Y2VZQg7tzC"}
+{"t": 10.751, "event": "raw", "type": "response.event:response.created"}
+{"t": 10.752, "event": "raw", "type": "response.event:response.in_progress"}
+{"t": 11.132, "event": "session.output_transcript.delta", "delta": " Starting"}
+{"t": 11.252, "event": "session.output_transcript.delta", "delta": " Scout"}
+{"t": 11.662, "event": "session.output_transcript.delta", "delta": " now"}
+{"t": 12.014, "event": "raw", "type": "response.event:response.output_item.added"}
+{"t": 12.029, "event": "session.output_transcript.delta", "delta": "."}
+{"t": 12.397, "event": "raw", "type": "response.event:response.function_call_arguments.done"}
+{"t": 12.4, "event": "tool_call", "call_id": "call_56eb3cd3b10e412ca3f9aa6ebf10cb02", "name": "create_agent", "arguments": "{\"name\":\"Scout\",\"kind\":\"pi\",\"task\":\"Start an agent named Scout. Its task is to run the bash command echo hello world, and report the output.\",\"directory\":null}"}
+{"t": 12.749, "event": "response.completed", "usage": {"input_tokens": 10718, "input_tokens_details": {"cached_tokens": 0, "cache_write_tokens": 9792, "cache_write_tokens_details": {"ttl_30m_tokens": 9792, "ttl_12h_tokens": 0}}, "output_tokens": 51, "output_tokens_details": {"reasoning_tokens": 0}, "total_tokens": 10769}, "delegation": "item_ExZ8volRJg5Y2VZQg7tzC"}
+{"t": 13.845, "event": "reply", "text": "Starting Scout now.", "audio_samples": 632640}
+{"t": 15.36, "event": "session.usage.updated", "usage": {"active_seconds": 15, "paused_seconds": 0, "seconds": 15}, "context_ratio": 0.0285625}
+{"t": 15.746, "event": "stats", "frames": 61, "samples": 723840}
+{"t": 17.057, "event": "tool", "name": "create_agent", "call_id": "call_56eb3cd3b10e412ca3f9aa6ebf10cb02", "arguments": "{\"name\":\"Scout\",\"kind\":\"pi\",\"task\":\"Start an agent named Scout. Its task is to run the bash command echo hello world, and report the output.\",\"directory\":null}", "result": {"agent": "scout", "kind": "pi", "status": "working", "workspace": "live-agents", "directory": "/Users/dev/Documents/projects/experimental/oai-video-agent/apps/screen-agent/.data/runs/20261221-085858/agents/scout/work", "started_by_voice": true, "title": "\u03c0 - scout - work", "task": "Start an agent named Scout. Its task is to run the bash command echo hello world, and report the output.", "seconds": 0}, "ms": 4657}
+{"t": 17.175, "event": "raw", "type": "response.event:response.created"}
+{"t": 17.176, "event": "raw", "type": "response.event:response.in_progress"}
+{"t": 18.312, "event": "raw", "type": "response.event:response.output_item.added"}
+{"t": 18.313, "event": "raw", "type": "response.event:response.content_part.added"}
+{"t": 18.485, "event": "raw", "type": "response.event:response.output_text.done"}
+{"t": 18.487, "event": "raw", "type": "response.event:response.content_part.done"}
+{"t": 18.487, "event": "raw", "type": "response.event:response.output_item.done"}
+{"t": 18.621, "event": "response.completed", "usage": {"input_tokens": 10898, "input_tokens_details": {"cached_tokens": 9792, "cache_write_tokens": 180, "cache_write_tokens_details": {"ttl_30m_tokens": 180, "ttl_12h_tokens": 0}}, "output_tokens": 15, "output_tokens_details": {"reasoning_tokens": 0}, "total_tokens": 10913}, "delegation": "item_ExZ8volRJg5Y2VZQg7tzC"}
+{"t": 20.746, "event": "stats", "frames": 81, "samples": 963840}
+{"t": 25.747, "event": "stats", "frames": 101, "samples": 1203840}
+{"t": 30.362, "event": "session.usage.updated", "usage": {"active_seconds": 29, "paused_seconds": 0, "seconds": 29}, "context_ratio": 0.04678125}
+{"t": 30.749, "event": "stats", "frames": 121, "samples": 1443840}
+{"t": 35.75, "event": "stats", "frames": 141, "samples": 1683840}
+{"t": 40.752, "event": "stats", "frames": 161, "samples": 1923840}
+{"t": 43.228, "event": "agent_update", "agent": "scout", "status": "finished", "text": "Started Scout as `scout-echo` because `scout` was already in use. Its output was: `hello world`."}
+{"t": 43.976, "event": "raw", "type": "session.commentary.appended"}
+{"t": 44.17, "event": "session.output_transcript.delta", "delta": "Scout"}
+{"t": 44.292, "event": "session.output_transcript.delta", "delta": " ran"}
+{"t": 44.644, "event": "session.output_transcript.delta", "delta": " as"}
+{"t": 44.815, "event": "session.output_transcript.delta", "delta": " scout"}
+{"t": 45.241, "event": "session.output_transcript.delta", "delta": "-echo"}
+{"t": 45.362, "event": "session.usage.updated", "usage": {"active_seconds": 44, "paused_seconds": 0, "seconds": 44}, "context_ratio": 0.06534375}
+{"t": 45.753, "event": "stats", "frames": 181, "samples": 2163840}
+{"t": 45.831, "event": "session.output_transcript.delta", "delta": " because"}
+{"t": 46.06, "event": "session.output_transcript.delta", "delta": " Scout"}
+{"t": 46.434, "event": "session.output_transcript.delta", "delta": " was"}
+{"t": 46.719, "event": "session.output_transcript.delta", "delta": " already"}
+{"t": 46.896, "event": "session.output_transcript.delta", "delta": " in"}
+{"t": 47.026, "event": "session.output_transcript.delta", "delta": " use"}
+{"t": 47.403, "event": "session.output_transcript.delta", "delta": ", and"}
+{"t": 47.802, "event": "session.output_transcript.delta", "delta": " the output"}
+{"t": 48.246, "event": "session.output_transcript.delta", "delta": " was"}
+{"t": 48.628, "event": "session.output_transcript.delta", "delta": " \u201chello"}
+{"t": 49.002, "event": "session.output_transcript.delta", "delta": " world"}
+{"t": 49.681, "event": "session.output_transcript.delta", "delta": ".\u201d"}
+{"t": 50.755, "event": "stats", "frames": 201, "samples": 2403840}
+{"t": 55.756, "event": "stats", "frames": 221, "samples": 2643840}
+{"t": 56.195, "event": "prompt", "name": "question-2", "frames": 222}
+{"t": 57.33, "event": "session.input_transcript.delta", "delta": " Tell"}
+{"t": 57.785, "event": "session.input_transcript.delta", "delta": " Scout"}
+{"t": 58.011, "event": "session.input_transcript.delta", "delta": " to"}
+{"t": 58.202, "event": "session.input_transcript.delta", "delta": " reply"}
+{"t": 58.382, "event": "session.input_transcript.delta", "delta": " with"}
+{"t": 58.581, "event": "session.input_transcript.delta", "delta": " the"}
+{"t": 59.021, "event": "session.input_transcript.delta", "delta": " single"}
+{"t": 59.106, "event": "session.input_transcript.delta", "delta": " word"}
+{"t": 59.599, "event": "session.input_transcript.delta", "delta": " banana"}
+{"t": 59.712, "event": "session.input_transcript.delta", "delta": "."}
+{"t": 60.363, "event": "session.usage.updated", "usage": {"active_seconds": 59, "paused_seconds": 0, "seconds": 59}, "context_ratio": 0.0841875}
+{"t": 60.642, "event": "session.output_transcript.delta", "delta": "Passing"}
+{"t": 60.757, "event": "stats", "frames": 240, "samples": 2883840}
+{"t": 60.785, "event": "session.delegation.created", "id": "item_ExZ9j3N3YgQ7UytyvDldB"}
+{"t": 60.788, "event": "raw", "type": "response.event:response.created"}
+{"t": 60.791, "event": "raw", "type": "response.event:response.in_progress"}
+{"t": 60.838, "event": "session.output_transcript.delta", "delta": " that"}
+{"t": 61.061, "event": "session.output_transcript.delta", "delta": " to"}
+{"t": 61.2, "event": "session.output_transcript.delta", "delta": " Scout"}
+{"t": 61.375, "event": "session.output_transcript.delta", "delta": "."}
+{"t": 62.355, "event": "raw", "type": "response.event:response.output_item.added"}
+{"t": 62.534, "event": "raw", "type": "response.event:response.function_call_arguments.done"}
+{"t": 62.534, "event": "tool_call", "call_id": "call_66c66ce001eb4251af4c8ef3302051e6", "name": "steer_agent", "arguments": "{\"agent\":\"scout\",\"message\":\"Reply with the single word banana.\"}"}
+{"t": 62.859, "event": "response.completed", "usage": {"input_tokens": 8848, "input_tokens_details": {"cached_tokens": 0, "cache_write_tokens": 7922, "cache_write_tokens_details": {"ttl_30m_tokens": 7922, "ttl_12h_tokens": 0}}, "output_tokens": 30, "output_tokens_details": {"reasoning_tokens": 0}, "total_tokens": 8878}, "delegation": "item_ExZ9j3N3YgQ7UytyvDldB"}
+{"t": 63.147, "event": "tool", "name": "steer_agent", "call_id": "call_66c66ce001eb4251af4c8ef3302051e6", "arguments": "{\"agent\":\"scout\",\"message\":\"Reply with the single word banana.\"}", "result": {"agent": "scout", "delivery": "started a new run", "status": "working"}, "ms": 613}
+{"t": 63.181, "event": "reply", "text": "Passing that to Scout.", "audio_samples": 3000960}
+{"t": 63.262, "event": "raw", "type": "response.event:response.created"}
+{"t": 63.265, "event": "raw", "type": "response.event:response.in_progress"}
+{"t": 64.291, "event": "raw", "type": "response.event:response.output_item.added"}
+{"t": 64.292, "event": "raw", "type": "response.event:response.content_part.added"}
+{"t": 64.369, "event": "raw", "type": "response.event:response.output_text.done"}
+{"t": 64.371, "event": "raw", "type": "response.event:response.content_part.done"}
+{"t": 64.372, "event": "raw", "type": "response.event:response.output_item.done"}
+{"t": 64.491, "event": "response.completed", "usage": {"input_tokens": 8912, "input_tokens_details": {"cached_tokens": 7922, "cache_write_tokens": 64, "cache_write_tokens_details": {"ttl_30m_tokens": 64, "ttl_12h_tokens": 0}}, "output_tokens": 16, "output_tokens_details": {"reasoning_tokens": 0}, "total_tokens": 8928}, "delegation": "item_ExZ9j3N3YgQ7UytyvDldB"}
+{"t": 65.664, "event": "agent_update", "agent": "scout", "status": "finished", "text": "banana"}
+{"t": 65.758, "event": "stats", "frames": 260, "samples": 3124800}
+{"t": 66.106, "event": "raw", "type": "session.commentary.appended"}
+{"t": 66.732, "event": "session.output_transcript.delta", "delta": "Banana"}
+{"t": 66.87, "event": "session.output_transcript.delta", "delta": "."}
+{"t": 70.758, "event": "stats", "frames": 280, "samples": 3364800}
+{"t": 73.405, "event": "prompt", "name": "question-3", "frames": 291}
+{"t": 74.552, "event": "session.input_transcript.delta", "delta": " What"}
+{"t": 74.68, "event": "session.input_transcript.delta", "delta": " did"}
+{"t": 74.859, "event": "session.input_transcript.delta", "delta": " Scout"}
+{"t": 75.234, "event": "session.input_transcript.delta", "delta": " last"}
+{"t": 75.364, "event": "session.usage.updated", "usage": {"active_seconds": 74, "paused_seconds": 0, "seconds": 74}, "context_ratio": 0.1030234375}
+{"t": 75.628, "event": "session.input_transcript.delta", "delta": " say"}
+{"t": 75.759, "event": "stats", "frames": 300, "samples": 3603840}
+{"t": 76.128, "event": "session.input_transcript.delta", "delta": ", and"}
+{"t": 76.306, "event": "session.input_transcript.delta", "delta": " what"}
+{"t": 76.5, "event": "session.input_transcript.delta", "delta": " has it"}
+{"t": 76.737, "event": "session.input_transcript.delta", "delta": " cost"}
+{"t": 76.877, "event": "session.input_transcript.delta", "delta": " so"}
+{"t": 77.284, "event": "session.input_transcript.delta", "delta": " far"}
+{"t": 77.512, "event": "session.input_transcript.delta", "delta": "?"}
+{"t": 77.83, "event": "session.delegation.created", "id": "item_ExZA0Ocjmh1qJWKPQQo9X"}
+{"t": 77.832, "event": "raw", "type": "response.event:response.created"}
+{"t": 77.832, "event": "raw", "type": "response.event:response.in_progress"}
+{"t": 78.275, "event": "session.output_transcript.delta", "delta": " Checking"}
+{"t": 78.593, "event": "session.output_transcript.delta", "delta": " Scout"}
+{"t": 78.766, "event": "session.output_transcript.delta", "delta": "\u2019s"}
+{"t": 78.985, "event": "session.output_transcript.delta", "delta": " status"}
+{"t": 78.988, "event": "raw", "type": "response.event:response.output_item.added"}
+{"t": 79.073, "event": "raw", "type": "response.event:response.function_call_arguments.done"}
+{"t": 79.075, "event": "tool_call", "call_id": "call_64b8a5ec3dd64aed880d5b58b9c1136a", "name": "view_agent", "arguments": "{\"agent\":\"scout\"}"}
+{"t": 79.315, "event": "response.completed", "usage": {"input_tokens": 10168, "input_tokens_details": {"cached_tokens": 0, "cache_write_tokens": 9242, "cache_write_tokens_details": {"ttl_30m_tokens": 9242, "ttl_12h_tokens": 0}}, "output_tokens": 19, "output_tokens_details": {"reasoning_tokens": 0}, "total_tokens": 10187}, "delegation": "item_ExZA0Ocjmh1qJWKPQQo9X"}
+{"t": 79.549, "event": "session.output_transcript.delta", "delta": " and"}
+{"t": 79.945, "event": "session.output_transcript.delta", "delta": " cost"}
+{"t": 80.547, "event": "session.output_transcript.delta", "delta": "."}
+{"t": 80.656, "event": "tool", "name": "view_agent", "call_id": "call_64b8a5ec3dd64aed880d5b58b9c1136a", "arguments": "{\"agent\":\"scout\"}", "result": {"agent": "scout", "kind": "pi", "status": "idle", "workspace": "live-agents", "directory": "/Users/dev/Documents/projects/experimental/oai-video-agent/apps/screen-agent/.data/runs/20261221-085858/agents/scout/work", "started_by_voice": true, "title": "\u03c0 - scout - work", "task": "Reply with the single word banana.", "seconds": 3, "screen": "$ herdr agent prompt scout-echo 'Run the bash command echo hello world and report the output.' --wait --timeout\n 120000 (timeout 130000s)\n ... (4 earlier lines, ctrl+o to expand)\n /screen-agent/.data/runs/20261221-085858/agents/scout/work\",\"focused\":false,\"foreground_cwd\":\"/Users/dev/Docum\n ents/projects/experimental/oai-video-agent/apps/screen-agent/.data/runs/20261221-085858/agents/scout/work\",\"interacti\n ve_ready\":true,\"name\":\"scout-echo\",\"pane_id\":\"wM:p1\",\"revision\":1,\"screen_detection_skipped\":true,\"state_change_seq\":\n 47,\"tab_id\":\"wM:t1\",\"terminal_id\":\"term_663261a8b3dfe19\",\"terminal_title\":\"\u03c0 - work\",\"terminal_title_stripped\":\"\u03c0 -\n work\",\"workspace_id\":\"wM\"},\"type\":\"agent_prompted\"}}\n Took 3.0s\n $ herdr agent read scout-echo --source visible --lines 40 (timeout 20000s)\n ... (37 earlier lines, ctrl+o to expand)\n \u2500\u2500\u2500\n ~/Documents/projects/experimental/oai-video-agent/apps/screen-agent/.data/runs/20261221-085858/agents/scout/work\n \u21916 \u219335 R17k W17k CH99.8% $0.022 1.6%/1.1M (auto)                                            (openai) gpt-6.1-terra \u2022\n max\n Took 0.0s\n Started Scout as scout-echo because scout was already in use. Its output was: hello world.\n Reply with the single word banana.\n banana", "last_message": "banana", "recent_actions": ["bash: herdr workspace create --cwd \"$PWD\" --label Scout --no-focus", "bash: herdr agent start Scout --kind pi --pane wM:p1 --timeout 60000", "bash: herdr agent start scout --kind pi --pane wM:p1 --timeout 60000", "bash: herdr agent start scout-echo --kind pi --pane wM:p1 --timeout 60000", "bash: herdr agent prompt scout-echo 'Run the bash command echo hello world and report the output.' --wait --timeout 120000", "bash: herdr agent read scout-echo --source visible --lines 40"], "tool_calls": 9, "cost_usd": 0.0416, "model": "gpt-6.1-terra", "error": null}, "ms": 1581}
+{"t": 80.76, "event": "stats", "frames": 320, "samples": 3844800}
+{"t": 80.988, "event": "raw", "type": "response.event:response.created"}
+{"t": 80.989, "event": "raw", "type": "response.event:response.in_progress"}
+{"t": 81.873, "event": "raw", "type": "response.event:response.output_item.added"}
+{"t": 81.875, "event": "raw", "type": "response.event:response.content_part.added"}
+{"t": 82.054, "event": "raw", "type": "response.event:response.output_text.done"}
+{"t": 82.057, "event": "raw", "type": "response.event:response.content_part.done"}
+{"t": 82.057, "event": "raw", "type": "response.event:response.output_item.done"}
+{"t": 82.2, "event": "response.completed", "usage": {"input_tokens": 10892, "input_tokens_details": {"cached_tokens": 9242, "cache_write_tokens": 724, "cache_write_tokens_details": {"ttl_30m_tokens": 724, "ttl_12h_tokens": 0}}, "output_tokens": 22, "output_tokens_details": {"reasoning_tokens": 0}, "total_tokens": 10914}, "delegation": "item_ExZA0Ocjmh1qJWKPQQo9X"}
+{"t": 82.428, "event": "reply", "text": "Checking Scout\u2019s status and cost.", "audio_samples": 3924480}
+{"t": 83.061, "event": "session.output_transcript.delta", "delta": "Scout"}
+{"t": 83.221, "event": "session.output_transcript.delta", "delta": " last"}
+{"t": 83.639, "event": "session.output_transcript.delta", "delta": " said"}
+{"t": 83.808, "event": "session.output_transcript.delta", "delta": " \u201cbanana"}
+{"t": 83.98, "event": "session.output_transcript.delta", "delta": ",\u201d"}
+{"t": 84.59, "event": "session.output_transcript.delta", "delta": " and"}
+{"t": 84.779, "event": "session.output_transcript.delta", "delta": " it\u2019s"}
+{"t": 85.038, "event": "session.output_transcript.delta", "delta": " cost"}
+{"t": 85.324, "event": "session.output_transcript.delta", "delta": " "}
+{"t": 85.601, "event": "session.output_transcript.delta", "delta": "4"}
+{"t": 85.76, "event": "stats", "frames": 340, "samples": 4084800}
+{"t": 85.8, "event": "session.output_transcript.delta", "delta": ".16"}
+{"t": 86.566, "event": "session.output_transcript.delta", "delta": " cents"}
+{"t": 86.969, "event": "session.output_transcript.delta", "delta": " so"}
+{"t": 87.084, "event": "session.output_transcript.delta", "delta": " far"}
+{"t": 87.532, "event": "session.output_transcript.delta", "delta": "."}
+{"t": 90.367, "event": "session.usage.updated", "usage": {"active_seconds": 89, "paused_seconds": 0, "seconds": 89}, "context_ratio": 0.1226484375}
+{"t": 90.76, "event": "stats", "frames": 360, "samples": 4324800}
+{"t": 93.853, "event": "prompt", "name": "question-4", "frames": 373}
+{"t": 95.04, "event": "session.input_transcript.delta", "delta": " Delete"}
+{"t": 95.714, "event": "session.input_transcript.delta", "delta": " Scout"}
+{"t": 95.761, "event": "stats", "frames": 380, "samples": 4564800}
+{"t": 95.914, "event": "session.input_transcript.delta", "delta": "."}
+{"t": 96.342, "event": "session.delegation.created", "id": "item_ExZAIiY2UkK50MZadx5ld"}
+{"t": 96.344, "event": "raw", "type": "response.event:response.created"}
+{"t": 96.345, "event": "raw", "type": "response.event:response.in_progress"}
+{"t": 96.644, "event": "session.output_transcript.delta", "delta": " Deleting"}
+{"t": 96.807, "event": "session.output_transcript.delta", "delta": " Scout"}
+{"t": 97.349, "event": "session.output_transcript.delta", "delta": " now"}
+{"t": 97.355, "event": "raw", "type": "response.event:response.output_item.added"}
+{"t": 97.443, "event": "raw", "type": "response.event:response.function_call_arguments.done"}
+{"t": 97.446, "event": "tool_call", "call_id": "call_e1879c1be7094826922c1293ce712e4a", "name": "delete_agent", "arguments": "{\"agent\":\"scout\"}"}
+{"t": 97.633, "event": "response.completed", "usage": {"input_tokens": 6583, "input_tokens_details": {"cached_tokens": 0, "cache_write_tokens": 5657, "cache_write_tokens_details": {"ttl_30m_tokens": 5657, "ttl_12h_tokens": 0}}, "output_tokens": 19, "output_tokens_details": {"reasoning_tokens": 0}, "total_tokens": 6602}, "delegation": "item_ExZAIiY2UkK50MZadx5ld"}
+{"t": 97.852, "event": "tool", "name": "delete_agent", "call_id": "call_e1879c1be7094826922c1293ce712e4a", "arguments": "{\"agent\":\"scout\"}", "result": {"agent": "scout", "deleted": true, "remaining": []}, "ms": 406}
+{"t": 97.957, "event": "session.output_transcript.delta", "delta": "."}
+{"t": 97.975, "event": "raw", "type": "response.event:response.created"}
+{"t": 97.976, "event": "raw", "type": "response.event:response.in_progress"}
+{"t": 98.917, "event": "raw", "type": "response.event:response.output_item.added"}
+{"t": 98.919, "event": "raw", "type": "response.event:response.content_part.added"}
+{"t": 99.119, "event": "raw", "type": "response.event:response.output_text.done"}
+{"t": 99.12, "event": "raw", "type": "response.event:response.content_part.done"}
+{"t": 99.121, "event": "raw", "type": "response.event:response.output_item.done"}
+{"t": 99.26, "event": "response.completed", "usage": {"input_tokens": 6630, "input_tokens_details": {"cached_tokens": 5657, "cache_write_tokens": 47, "cache_write_tokens_details": {"ttl_30m_tokens": 47, "ttl_12h_tokens": 0}}, "output_tokens": 9, "output_tokens_details": {"reasoning_tokens": 0}, "total_tokens": 6639}, "delegation": "item_ExZAIiY2UkK50MZadx5ld"}
+{"t": 99.813, "event": "reply", "text": "Deleting Scout now.", "audio_samples": 4758720}
+{"t": 100.173, "event": "session.output_transcript.delta", "delta": "Scout"}
+{"t": 100.299, "event": "session.output_transcript.delta", "delta": " has been"}
+{"t": 100.413, "event": "session.output_transcript.delta", "delta": " deleted"}
+{"t": 100.761, "event": "stats", "frames": 400, "samples": 4804800}
+{"t": 100.765, "event": "session.output_transcript.delta", "delta": "."}
+{"t": 105.366, "event": "session.usage.updated", "usage": {"active_seconds": 104, "paused_seconds": 0, "seconds": 104}, "context_ratio": 0.1414453125}
+{"t": 105.762, "event": "stats", "frames": 420, "samples": 5044800}
+{"t": 106.763, "event": "session.closed", "usage": {"active_seconds": 105, "paused_seconds": 0, "seconds": 105}}
+{"t": 106.767, "event": "stopped", "frames": 424, "samples": 5060160}

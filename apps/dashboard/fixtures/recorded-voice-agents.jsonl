@@ -1,0 +1,134 @@
+{"t": 1.415, "event": "session.started", "model": "gpt-live-1.2"}
+{"t": 4.146, "event": "prompt", "name": "question-1", "frames": 7}
+{"t": 5.463, "event": "session.input_transcript.delta", "delta": " "}
+{"t": 5.513, "event": "session.input_transcript.delta", "delta": "Start an"}
+{"t": 5.998, "event": "session.input_transcript.delta", "delta": " agent"}
+{"t": 6.131, "event": "session.input_transcript.delta", "delta": " named"}
+{"t": 6.599, "event": "session.input_transcript.delta", "delta": " Scout"}
+{"t": 6.773, "event": "session.input_transcript.delta", "delta": " "}
+{"t": 7.194, "event": "session.input_transcript.delta", "delta": ". Its"}
+{"t": 7.456, "event": "session.input_transcript.delta", "delta": " task"}
+{"t": 7.582, "event": "session.input_transcript.delta", "delta": " is"}
+{"t": 7.857, "event": "session.input_transcript.delta", "delta": " to"}
+{"t": 7.942, "event": "session.input_transcript.delta", "delta": " run the"}
+{"t": 8.373, "event": "session.input_transcript.delta", "delta": " bash"}
+{"t": 8.866, "event": "session.input_transcript.delta", "delta": " command"}
+{"t": 9.045, "event": "session.input_transcript.delta", "delta": " echo"}
+{"t": 9.122, "event": "session.input_transcript.delta", "delta": " hello"}
+{"t": 9.808, "event": "session.input_transcript.delta", "delta": " world"}
+{"t": 10.187, "event": "session.input_transcript.delta", "delta": ", and"}
+{"t": 10.484, "event": "session.input_transcript.delta", "delta": " tell"}
+{"t": 10.542, "event": "session.input_transcript.delta", "delta": " me the"}
+{"t": 11.01, "event": "session.input_transcript.delta", "delta": " output"}
+{"t": 11.121, "event": "session.input_transcript.delta", "delta": " "}
+{"t": 11.713, "event": "session.delegation.created"}
+{"t": 12.127, "event": "session.output_transcript.delta", "delta": " Starting"}
+{"t": 12.232, "event": "session.output_transcript.delta", "delta": " Scout"}
+{"t": 12.591, "event": "session.output_transcript.delta", "delta": " now"}
+{"t": 13.04, "event": "session.output_transcript.delta", "delta": "."}
+{"t": 13.527, "event": "tool", "name": "create_agent", "arguments": "{\"name\":\"Scout\",\"task\":\"Run the Bash command `echo hello world` and report the output.\",\"directory\":null}", "result": {"agent": "scout", "status": "working", "task": "Run the Bash command `echo hello world` and report the output.", "seconds": 0, "tool_calls": 0, "last_action": null}}
+{"t": 13.622, "event": "response.completed", "usage": {"input_tokens": 10220, "input_tokens_details": {"cached_tokens": 0, "cache_write_tokens": 9603, "cache_write_tokens_details": {"ttl_30m_tokens": 9603, "ttl_12h_tokens": 0}}, "output_tokens": 38, "output_tokens_details": {"reasoning_tokens": 0}, "total_tokens": 10258}}
+{"t": 14.92, "event": "reply", "text": "Starting Scout now.", "audio_samples": 651840}
+{"t": 14.987, "event": "tool", "name": "view_agent", "arguments": "{\"agent\":\"scout\"}", "result": {"agent": "scout", "status": "working", "task": "Run the Bash command `echo hello world` and report the output.", "seconds": 2, "tool_calls": 0, "last_action": null, "directory": ".data/runs/20261220-195120/agents/scout/work", "recent_actions": [], "last_message": null, "error": null, "cost_usd": 0, "context_percent": 1.6426666666666665, "queued_messages": 0, "model": "gpt-6.1-terra"}}
+{"t": 15.186, "event": "response.completed", "usage": {"input_tokens": 10319, "input_tokens_details": {"cached_tokens": 9603, "cache_write_tokens": 99, "cache_write_tokens_details": {"ttl_30m_tokens": 99, "ttl_12h_tokens": 0}}, "output_tokens": 19, "output_tokens_details": {"reasoning_tokens": 0}, "total_tokens": 10338}}
+{"t": 15.864, "event": "agent_update", "agent": "scout", "status": "idle", "text": "`hello world`"}
+{"t": 16.194, "event": "tool", "name": "view_agent", "arguments": "{\"agent\":\"scout\"}", "result": {"agent": "scout", "status": "idle", "task": "Run the Bash command `echo hello world` and report the output.", "seconds": 3, "tool_calls": 1, "last_action": "bash: echo hello world", "directory": ".data/runs/20261220-195120/agents/scout/work", "recent_actions": ["bash: echo hello world"], "last_message": "`hello world`", "error": null, "cost_usd": 0.0224, "context_percent": 1.627714285714286, "queued_messages": 0, "model": "gpt-6.1-terra"}}
+{"t": 16.381, "event": "response.completed", "usage": {"input_tokens": 10477, "input_tokens_details": {"cached_tokens": 9702, "cache_write_tokens": 158, "cache_write_tokens_details": {"ttl_30m_tokens": 158, "ttl_12h_tokens": 0}}, "output_tokens": 19, "output_tokens_details": {"reasoning_tokens": 0}, "total_tokens": 10496}}
+{"t": 16.76, "event": "session.output_transcript.delta", "delta": " Scout"}
+{"t": 16.932, "event": "session.output_transcript.delta", "delta": " finished"}
+{"t": 17.23, "event": "session.output_transcript.delta", "delta": "."}
+{"t": 17.505, "event": "session.output_transcript.delta", "delta": " The"}
+{"t": 17.606, "event": "session.output_transcript.delta", "delta": " output"}
+{"t": 17.71, "event": "response.completed", "usage": {"input_tokens": 10651, "input_tokens_details": {"cached_tokens": 9860, "cache_write_tokens": 174, "cache_write_tokens_details": {"ttl_30m_tokens": 174, "ttl_12h_tokens": 0}}, "output_tokens": 16, "output_tokens_details": {"reasoning_tokens": 0}, "total_tokens": 10667}}
+{"t": 17.968, "event": "session.delegation.created"}
+{"t": 18.08, "event": "session.output_transcript.delta", "delta": " was"}
+{"t": 18.22, "event": "session.output_transcript.delta", "delta": " \u201c"}
+{"t": 18.439, "event": "session.output_transcript.delta", "delta": "hello"}
+{"t": 18.89, "event": "session.output_transcript.delta", "delta": " world"}
+{"t": 19.005, "event": "session.output_transcript.delta", "delta": ".\u201d"}
+{"t": 19.403, "event": "response.completed", "usage": {"input_tokens": 5159, "input_tokens_details": {"cached_tokens": 0, "cache_write_tokens": 4542, "cache_write_tokens_details": {"ttl_30m_tokens": 4542, "ttl_12h_tokens": 0}}, "output_tokens": 15, "output_tokens_details": {"reasoning_tokens": 0}, "total_tokens": 5174}}
+{"t": 27.309, "event": "prompt", "name": "question-2", "frames": 96}
+{"t": 28.337, "event": "session.input_transcript.delta", "delta": " What"}
+{"t": 28.434, "event": "session.input_transcript.delta", "delta": " did"}
+{"t": 28.873, "event": "session.input_transcript.delta", "delta": " Scout"}
+{"t": 29.327, "event": "session.input_transcript.delta", "delta": " find"}
+{"t": 29.437, "event": "session.input_transcript.delta", "delta": " "}
+{"t": 29.901, "event": "session.input_transcript.delta", "delta": ", and"}
+{"t": 30.111, "event": "session.input_transcript.delta", "delta": " how"}
+{"t": 30.365, "event": "session.input_transcript.delta", "delta": " much did"}
+{"t": 30.429, "event": "session.input_transcript.delta", "delta": " it"}
+{"t": 30.889, "event": "session.input_transcript.delta", "delta": " cost"}
+{"t": 31.06, "event": "session.input_transcript.delta", "delta": " "}
+{"t": 31.933, "event": "session.output_transcript.delta", "delta": " I\u2019ve"}
+{"t": 31.935, "event": "session.delegation.created"}
+{"t": 31.937, "event": "session.output_transcript.delta", "delta": " got"}
+{"t": 32.283, "event": "session.output_transcript.delta", "delta": " Scout"}
+{"t": 32.284, "event": "session.output_transcript.delta", "delta": "\u2019s"}
+{"t": 32.406, "event": "session.output_transcript.delta", "delta": " result"}
+{"t": 32.811, "event": "session.output_transcript.delta", "delta": ";"}
+{"t": 32.987, "event": "session.output_transcript.delta", "delta": " checking"}
+{"t": 33.334, "event": "session.output_transcript.delta", "delta": " whether"}
+{"t": 33.341, "event": "tool", "name": "view_agent", "arguments": "{\"agent\":\"scout\"}", "result": {"agent": "scout", "status": "idle", "task": "Run the Bash command `echo hello world` and report the output.", "seconds": 3, "tool_calls": 1, "last_action": "bash: echo hello world", "directory": ".data/runs/20261220-195120/agents/scout/work", "recent_actions": ["bash: echo hello world"], "last_message": "`hello world`", "error": null, "cost_usd": 0.0224, "context_percent": 1.627714285714286, "queued_messages": 0, "model": "gpt-6.1-terra"}}
+{"t": 33.856, "event": "response.completed", "usage": {"input_tokens": 8662, "input_tokens_details": {"cached_tokens": 0, "cache_write_tokens": 8045, "cache_write_tokens_details": {"ttl_30m_tokens": 8045, "ttl_12h_tokens": 0}}, "output_tokens": 19, "output_tokens_details": {"reasoning_tokens": 0}, "total_tokens": 8681}}
+{"t": 33.859, "event": "session.output_transcript.delta", "delta": " a"}
+{"t": 33.861, "event": "session.output_transcript.delta", "delta": " cost"}
+{"t": 33.97, "event": "session.output_transcript.delta", "delta": " was"}
+{"t": 34.382, "event": "session.output_transcript.delta", "delta": " reported"}
+{"t": 34.403, "event": "session.output_transcript.delta", "delta": "."}
+{"t": 35.004, "event": "response.completed", "usage": {"input_tokens": 8836, "input_tokens_details": {"cached_tokens": 8045, "cache_write_tokens": 174, "cache_write_tokens_details": {"ttl_30m_tokens": 174, "ttl_12h_tokens": 0}}, "output_tokens": 20, "output_tokens_details": {"reasoning_tokens": 0}, "total_tokens": 8856}}
+{"t": 35.555, "event": "session.output_transcript.delta", "delta": " Scout"}
+{"t": 35.957, "event": "session.output_transcript.delta", "delta": " returned"}
+{"t": 36.1, "event": "session.output_transcript.delta", "delta": " \u201chello"}
+{"t": 36.483, "event": "session.output_transcript.delta", "delta": " world"}
+{"t": 36.599, "event": "session.output_transcript.delta", "delta": ",\u201d"}
+{"t": 36.923, "event": "session.output_transcript.delta", "delta": " and the"}
+{"t": 37.053, "event": "session.output_transcript.delta", "delta": " run"}
+{"t": 37.329, "event": "session.output_transcript.delta", "delta": " cost"}
+{"t": 37.357, "event": "session.output_transcript.delta", "delta": " "}
+{"t": 37.494, "event": "session.output_transcript.delta", "delta": "2."}
+{"t": 37.857, "event": "session.output_transcript.delta", "delta": "24"}
+{"t": 38.117, "event": "session.output_transcript.delta", "delta": " cents"}
+{"t": 38.515, "event": "session.output_transcript.delta", "delta": "."}
+{"t": 40.373, "event": "reply", "text": "I\u2019ve got Scout\u2019s result; checking whether a cost was reported. Scout returned \u201chello world,\u201d and the run cost 2.24 cents.", "audio_samples": 1862400}
+{"t": 42.781, "event": "prompt", "name": "question-3", "frames": 155}
+{"t": 43.856, "event": "session.input_transcript.delta", "delta": " Tell"}
+{"t": 44.364, "event": "session.input_transcript.delta", "delta": " Scout"}
+{"t": 44.42, "event": "session.input_transcript.delta", "delta": " to"}
+{"t": 44.859, "event": "session.input_transcript.delta", "delta": " reply"}
+{"t": 45.008, "event": "session.input_transcript.delta", "delta": " with"}
+{"t": 45.223, "event": "session.input_transcript.delta", "delta": " the"}
+{"t": 45.363, "event": "session.input_transcript.delta", "delta": " single"}
+{"t": 45.777, "event": "session.input_transcript.delta", "delta": " word"}
+{"t": 46.251, "event": "session.input_transcript.delta", "delta": " banana"}
+{"t": 46.34, "event": "session.input_transcript.delta", "delta": " "}
+{"t": 46.516, "event": "session.delegation.created"}
+{"t": 46.933, "event": "session.output_transcript.delta", "delta": " Passing"}
+{"t": 47.079, "event": "session.output_transcript.delta", "delta": " that to"}
+{"t": 47.291, "event": "session.output_transcript.delta", "delta": " Scout"}
+{"t": 47.567, "event": "session.output_transcript.delta", "delta": "."}
+{"t": 47.663, "event": "tool", "name": "steer_agent", "arguments": "{\"agent\":\"scout\",\"message\":\"Reply with the single word banana\"}", "result": {"agent": "scout", "delivery": "started a new run", "status": "working"}}
+{"t": 47.961, "event": "response.completed", "usage": {"input_tokens": 8990, "input_tokens_details": {"cached_tokens": 0, "cache_write_tokens": 8373, "cache_write_tokens_details": {"ttl_30m_tokens": 8373, "ttl_12h_tokens": 0}}, "output_tokens": 29, "output_tokens_details": {"reasoning_tokens": 0}, "total_tokens": 9019}}
+{"t": 48.571, "event": "agent_update", "agent": "scout", "status": "idle", "text": "banana"}
+{"t": 49.099, "event": "tool", "name": "view_agent", "arguments": "{\"agent\":\"scout\"}", "result": {"agent": "scout", "status": "idle", "task": "Run the Bash command `echo hello world` and report the output.", "seconds": 35, "tool_calls": 1, "last_action": "bash: echo hello world", "directory": ".data/runs/20261220-195120/agents/scout/work", "recent_actions": ["bash: echo hello world"], "last_message": "banana", "error": null, "cost_usd": 0.0233, "context_percent": 1.6293333333333333, "queued_messages": 0, "model": "gpt-6.1-terra"}}
+{"t": 49.266, "event": "response.completed", "usage": {"input_tokens": 9053, "input_tokens_details": {"cached_tokens": 8373, "cache_write_tokens": 63, "cache_write_tokens_details": {"ttl_30m_tokens": 63, "ttl_12h_tokens": 0}}, "output_tokens": 19, "output_tokens_details": {"reasoning_tokens": 0}, "total_tokens": 9072}}
+{"t": 49.378, "event": "reply", "text": "Passing that to Scout.", "audio_samples": 2293440}
+{"t": 49.493, "event": "session.output_transcript.delta", "delta": " Scout"}
+{"t": 49.61, "event": "session.output_transcript.delta", "delta": " replied"}
+{"t": 50.019, "event": "session.output_transcript.delta", "delta": ","}
+{"t": 50.244, "event": "session.output_transcript.delta", "delta": " \u201cbanana"}
+{"t": 50.534, "event": "session.output_transcript.delta", "delta": ".\u201d"}
+{"t": 50.834, "event": "response.completed", "usage": {"input_tokens": 9226, "input_tokens_details": {"cached_tokens": 8436, "cache_write_tokens": 173, "cache_write_tokens_details": {"ttl_30m_tokens": 173, "ttl_12h_tokens": 0}}, "output_tokens": 5, "output_tokens_details": {"reasoning_tokens": 0}, "total_tokens": 9231}}
+{"t": 60.619, "event": "prompt", "name": "question-4", "frames": 224}
+{"t": 61.867, "event": "session.input_transcript.delta", "delta": " Delete"}
+{"t": 62.37, "event": "session.input_transcript.delta", "delta": " Scout"}
+{"t": 62.495, "event": "session.input_transcript.delta", "delta": " "}
+{"t": 63.155, "event": "session.output_transcript.delta", "delta": " Deleting"}
+{"t": 63.21, "event": "session.delegation.created"}
+{"t": 63.265, "event": "session.output_transcript.delta", "delta": " Scout"}
+{"t": 63.544, "event": "session.output_transcript.delta", "delta": "."}
+{"t": 64.366, "event": "tool", "name": "delete_agent", "arguments": "{\"agent\":\"scout\"}", "result": {"agent": "scout", "deleted": true, "remaining": []}}
+{"t": 64.661, "event": "response.completed", "usage": {"input_tokens": 4882, "input_tokens_details": {"cached_tokens": 0, "cache_write_tokens": 4265, "cache_write_tokens_details": {"ttl_30m_tokens": 4265, "ttl_12h_tokens": 0}}, "output_tokens": 19, "output_tokens_details": {"reasoning_tokens": 0}, "total_tokens": 4901}}
+{"t": 65.384, "event": "reply", "text": "Deleting Scout.", "audio_samples": 3064320}
+{"t": 65.81, "event": "response.completed", "usage": {"input_tokens": 4929, "input_tokens_details": {"cached_tokens": 4265, "cache_write_tokens": 47, "cache_write_tokens_details": {"ttl_30m_tokens": 47, "ttl_12h_tokens": 0}}, "output_tokens": 9, "output_tokens_details": {"reasoning_tokens": 0}, "total_tokens": 4938}}
+{"t": 66.165, "event": "session.closed", "usage": {"active_seconds": 65, "paused_seconds": 0, "seconds": 65}}
+{"t": 66.167, "event": "stopped", "frames": 247, "samples": 3066240}

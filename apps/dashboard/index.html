@@ -1,0 +1,528 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GPT-Live dashboard</title>
+<!-- The icon is icon.svg in base64, embedded so the page needs nothing else. A test checks the two match. -->
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCIgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0Ij4KICA8dGl0bGU+R1BULUxpdmUgZGFzaGJvYXJkPC90aXRsZT4KICA8IS0tIEEgbGl2ZSBvcmIgd2F0Y2hlZCBieSB0aGUgdGhyZWUgdGhpbmdzIHRoZSBkYXNoYm9hcmQgdHJhY2tzIGFyb3VuZCBpdDoKICAgICAgIHRoZSBwZXJzb24gKGJsdWUpLCB0aGUgYmFja2VuZCBtb2RlbCAoZ3JlZW4pIGFuZCB0aGUgdG9vbHMgKGFtYmVyKS4gLS0+CiAgPGRlZnM+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9Imljb24tdGlsZSIgeDE9IjAiIHkxPSIwIiB4Mj0iMCIgeTI9IjEiPgogICAgICA8c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiMyYTJhMzAiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMTIxMjE1Ii8+CiAgICA8L2xpbmVhckdyYWRpZW50PgogICAgPHJhZGlhbEdyYWRpZW50IGlkPSJpY29uLW9yYiIgY3g9IjAuMzgiIGN5PSIwLjM0IiByPSIwLjc1Ij4KICAgICAgPHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjZmZiMDhhIi8+CiAgICAgIDxzdG9wIG9mZnNldD0iMC41NSIgc3RvcC1jb2xvcj0iI2YwNzAzYyIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiNjNzQ2MWEiLz4KICAgIDwvcmFkaWFsR3JhZGllbnQ+CiAgPC9kZWZzPgogIDxyZWN0IHdpZHRoPSI2NCIgaGVpZ2h0PSI2NCIgcng9IjE1IiBmaWxsPSJ1cmwoI2ljb24tdGlsZSkiLz4KICA8cmVjdCB4PSIxIiB5PSIxIiB3aWR0aD0iNjIiIGhlaWdodD0iNjIiIHJ4PSIxNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmZmZmZmIiBzdHJva2Utb3BhY2l0eT0iMC4xNiIgc3Ryb2tlLXdpZHRoPSIyIi8+CiAgPGcgZmlsbD0ibm9uZSIgc3Ryb2tlLXdpZHRoPSI2IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHRyYW5zZm9ybT0icm90YXRlKC05MCAzMiAzMikiPgogICAgPGNpcmNsZSBjeD0iMzIiIGN5PSIzMiIgcj0iMjAiIHN0cm9rZT0iIzM5ODdlNSIgc3Ryb2tlLWRhc2hhcnJheT0iMjkuOSA5NS44Ii8+CiAgICA8Y2lyY2xlIGN4PSIzMiIgY3k9IjMyIiByPSIyMCIgc3Ryb2tlPSIjMTk5ZTcwIiBzdHJva2UtZGFzaGFycmF5PSIyOS45IDk1LjgiIHN0cm9rZS1kYXNob2Zmc2V0PSItNDEuOSIvPgogICAgPGNpcmNsZSBjeD0iMzIiIGN5PSIzMiIgcj0iMjAiIHN0cm9rZT0iI2M5ODUwMCIgc3Ryb2tlLWRhc2hhcnJheT0iMjkuOSA5NS44IiBzdHJva2UtZGFzaG9mZnNldD0iLTgzLjgiLz4KICA8L2c+CiAgPGNpcmNsZSBjeD0iMzIiIGN5PSIzMiIgcj0iMTAuNSIgZmlsbD0idXJsKCNpY29uLW9yYikiLz4KPC9zdmc+Cg==">
+<style>
+:root {
+  color-scheme: dark;
+  --page: #07080a; --surface: #171a20; --raised: #252830; --code: #050608;
+  --ink: #f3f2ef; --ink2: #cccbc3; --muted: #9c9b95;
+  --grid: #2a2d34; --axis: #3d4048; --border: rgba(255,255,255,.09);
+  /* One colour per actor, the same everywhere on the page. */
+  --person: #3987e5; --model: #d95926; --backend: #199e70; --tool: #c98500;
+  --good: #0ca30c; --warning: #fab219; --serious: #ec835a; --critical: #d03b3b;
+  --mono: ui-monospace, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+  /* Every section sits on the same dark gradient, lit from its top left corner. */
+  --panel: linear-gradient(156deg, #22262f 0%, #181b21 44%, #0f1115 100%);
+}
+* { box-sizing: border-box; }
+html, body { height: 100%; margin: 0; }
+/* No text on the page is smaller than 16px. */
+body {
+  background:
+    radial-gradient(1100px 520px at 10% -10%, rgba(57,135,229,.11), transparent 62%),
+    radial-gradient(900px 480px at 98% -8%, rgba(217,89,38,.08), transparent 60%),
+    var(--page);
+  color: var(--ink);
+  font: 16px/1.4 system-ui, -apple-system, "Segoe UI", sans-serif;
+  display: grid; grid-template-rows: auto auto minmax(0, 1fr); gap: 10px;
+  padding: 10px; height: 100vh; overflow: hidden;
+}
+.panel {
+  background: var(--panel); border: 1px solid var(--border); border-radius: 12px;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.07), 0 10px 26px rgba(0,0,0,.36);
+  padding: 12px 14px 13px; min-height: 0; min-width: 0; overflow: hidden;
+  display: flex; flex-direction: column;
+}
+.panel > h2 {
+  margin: 0 0 10px; font-size: 20px; line-height: 1.25; font-weight: 650; letter-spacing: -.01em; color: var(--ink);
+  display: flex; align-items: center; gap: 10px; flex: none;
+}
+.panel > h2 span { font-size: 16px; font-weight: 400; letter-spacing: 0; color: var(--muted); margin-left: auto; text-align: right; }
+/* click a section's title to collapse or expand it */
+section.panel > h2 { cursor: pointer; user-select: none; -webkit-user-select: none; }
+/* the collapse icon: a chevron in a tile. It points down when open and right when collapsed */
+section.panel > h2::before {
+  content: ""; flex: none; width: 26px; height: 26px; border-radius: 8px;
+  background: rgba(255,255,255,.08) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23f3f2ef' stroke-width='2.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9.5l6 6 6-6'/%3E%3C/svg%3E") center / 16px 16px no-repeat;
+  box-shadow: inset 0 0 0 1px rgba(255,255,255,.10);
+  transition: transform .16s ease, background-color .16s ease;
+}
+section.panel > h2:hover::before, section.panel > h2:focus-visible::before { background-color: rgba(255,255,255,.18); }
+section.panel > h2:focus-visible { outline: none; }
+section.panel.collapsed { flex: none; }
+section.panel.collapsed.grow { min-height: 0; }
+section.panel.collapsed > h2 { margin-bottom: 0; }
+section.panel.collapsed > h2::before { transform: rotate(-90deg); }
+section.panel.collapsed > :not(h2) { display: none; }
+.fill { flex: 1 1 0; min-height: 0; overflow: auto; scrollbar-width: thin; scrollbar-color: var(--axis) transparent; }
+.num { font-variant-numeric: tabular-nums; }
+.dim { color: var(--muted); }
+.mono { font-family: var(--mono); font-size: 16px; }
+
+/* header */
+header { display: flex; align-items: center; gap: 16px; padding: 9px 16px; white-space: nowrap; }
+header > * { flex: none; }
+header.panel { flex-direction: row; padding: 9px 16px; }
+.brand { font-weight: 650; font-size: 20px; letter-spacing: -.01em; }
+.logo { display: block; width: 30px; height: 30px; margin-right: -4px; }
+.pill {
+  display: inline-flex; align-items: center; gap: 7px; padding: 2px 12px 2px 9px;
+  border: 1px solid var(--border); border-radius: 999px; background: rgba(255,255,255,.04);
+  font-weight: 600; font-size: 16px;
+}
+.pill i { font-style: normal; }
+.pill.live i { color: var(--good); } .pill.connecting i, .pill.stalled i { color: var(--warning); }
+.pill.failed i { color: var(--critical); } .pill.closed i { color: var(--muted); } .pill.standby i { color: var(--person); }
+.billing { display: flex; align-items: center; margin: 4px 0 10px; font-weight: 600; }
+.billing .dot { flex: none; }
+.billing.standby { color: var(--person); } .billing.none { color: var(--muted); font-weight: 400; }
+#clock { font-size: 28px; line-height: 1.1; font-weight: 650; letter-spacing: -.01em; min-width: 78px; }
+.lamps { display: flex; gap: 16px; align-items: center; }
+.lamp { display: inline-flex; align-items: center; gap: 7px; color: var(--muted); }
+.lamp i { width: 12px; height: 12px; border-radius: 50%; border: 2px solid var(--axis); }
+.lamp.on { color: var(--ink); font-weight: 600; }
+.lamp.on i { background: var(--c); border-color: var(--c); box-shadow: 0 0 10px var(--c); }
+/* what is happening now. It gives way first when the header is short of room */
+#doing { color: var(--ink2); flex: 0 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+header > .spacer { flex: 1 1 0; }
+.badge { padding: 2px 10px; border-radius: 7px; background: var(--raised); color: var(--ink2); font-size: 16px; }
+select {
+  background: var(--raised); color: var(--ink2); border: 1px solid var(--border);
+  border-radius: 8px; font: inherit; font-size: 16px; padding: 4px 8px; max-width: 250px;
+}
+#link.off { color: var(--warning); }
+
+/* timeline */
+#timeline svg { display: block; width: 100%; }
+#timeline text { fill: var(--muted); font-size: 16px; font-variant-numeric: tabular-nums; }
+#timeline .name { fill: var(--ink2); font-size: 16px; }
+
+/* columns. A column scrolls when the window is too short for its sections */
+main { display: grid; grid-template-columns: clamp(360px, 25vw, 480px) minmax(0, 1fr) clamp(360px, 25vw, 480px); gap: 10px; min-height: 0; }
+.col { display: flex; flex-direction: column; gap: 10px; min-height: 0; min-width: 0; overflow-y: auto; scrollbar-width: thin; scrollbar-color: var(--axis) transparent; }
+.col > .panel { flex: none; }
+.grow { flex: 1 1 0; }
+.col > .grow { flex: 1 1 0; min-height: 140px; }
+.grow.big { flex-grow: 3; }
+.col > .grow.big { min-height: 220px; }
+
+dl { margin: 0; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 3px 14px; }
+dt { color: var(--muted); white-space: nowrap; }
+dd { margin: 0; text-align: right; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+/* tools as TypeScript definitions: a title for each, then the definition in a code block */
+.defs .owner { display: flex; align-items: center; gap: 9px; margin: 22px 0 6px; padding-top: 16px; border-top: 1px solid var(--axis); font-size: 17px; font-weight: 700; color: var(--ink); }
+.defs .owner:first-child { margin-top: 0; padding-top: 0; border-top: 0; }
+.defs .owner i { width: 11px; height: 11px; border-radius: 3px; background: var(--muted); flex: none; }
+.defs .hint { margin: 0 0 4px; font-size: 16px; color: var(--muted); }
+.defs .name { margin: 16px 0 7px; font: 600 16px/1.3 var(--mono); color: var(--ink); }
+.defs .code { padding: 11px 13px; border: 1px solid var(--border); border-radius: 9px; background: var(--code); box-shadow: inset 0 1px 0 rgba(255,255,255,.03); font: 16px/1.5 var(--mono); color: var(--ink2); }
+/* a wrapped line continues indented under its start */
+.defs .code div { padding-left: calc(var(--i) * 2ch + 2ch); text-indent: -2ch; overflow-wrap: anywhere; }
+.defs .kw { color: var(--muted); }
+.defs .fn { color: var(--ink); font-weight: 600; }
+.defs .ty { color: #6aa7f0; }
+.tag { display: inline-block; margin-left: 8px; padding: 0 8px; border-radius: 6px; background: var(--raised); color: var(--ink2); font-size: 16px; font-weight: 400; }
+.tag.voice { background: none; box-shadow: inset 0 0 0 1px var(--axis); color: var(--ink); }
+.meter { display: inline-block; width: 64px; height: 8px; margin-right: 8px; border-radius: 4px; vertical-align: 1px; overflow: hidden; background: color-mix(in srgb, var(--c) 28%, transparent); }
+.meter b { display: block; height: 100%; border-radius: 4px; background: var(--c); }
+
+table { width: 100%; border-collapse: collapse; table-layout: fixed; }
+th { text-align: left; font-weight: 500; color: var(--muted); font-size: 16px; padding: 4px 10px 4px 0; position: sticky; top: 0; z-index: 1; background: #20232b; }
+td { padding: 6px 10px 6px 0; border-top: 1px solid var(--grid); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; vertical-align: top; }
+tr:has(th) + tr td { border-top: 0; }
+th.r, td.r { text-align: right; padding-right: 0; }
+th:first-child, td:first-child { padding-left: 9px; }
+th:last-child, td:last-child { padding-right: 9px; }
+th:first-child { border-radius: 8px 0 0 8px; }
+th:last-child { border-radius: 0 8px 8px 0; }
+tr.error td { color: var(--ink); }
+.mark { display: inline-block; width: 18px; margin-right: 4px; font-style: normal; }
+.ok { color: var(--muted); } .bad { color: var(--critical); } .run { color: var(--ink); } .warn { color: var(--warning); } .fine { color: var(--good); }
+.dot { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 8px; background: var(--c, var(--axis)); }
+
+/* cost */
+#total { font-size: 56px; font-weight: 650; line-height: 1.05; letter-spacing: -1px; }
+.split { display: flex; gap: 3px; height: 10px; margin: 10px 0 10px; }
+.split b { display: block; height: 100%; border-radius: 5px; min-width: 0; }
+.legend { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; gap: 4px 12px; }
+.legend .r { text-align: right; }
+
+/* stream */
+.stream div { display: grid; grid-template-columns: 62px 104px minmax(0, 1fr); gap: 10px; padding: 3px 0; }
+.stream .t { color: var(--muted); text-align: right; }
+.stream .k { color: var(--muted); white-space: nowrap; }
+/* whole messages, wrapped onto as many lines as they need */
+.stream .x { white-space: pre-wrap; overflow-wrap: anywhere; color: var(--ink2); }
+.stream .person .x, .stream .model .x { color: var(--ink); }
+.stream .raw .x { color: var(--muted); }
+.stream .backend .x { color: var(--ink); }
+/* token counts and cost, after what the backend wrote. They stay together and wrap only when longer than the row */
+.stream .x .m { display: inline-block; max-width: 100%; margin-left: 12px; font-style: normal; color: var(--muted); white-space: normal; }
+.stream .error .x { color: var(--ink); }
+.counts { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 12px; }
+.counts span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--ink2); }
+#empty { position: fixed; inset: 0; display: none; place-items: center; background: var(--page); text-align: center; color: var(--ink2); font-size: 18px; line-height: 1.7; }
+#empty code { font-family: var(--mono); color: var(--ink); background: var(--raised); padding: 1px 6px; border-radius: 4px; }
+</style>
+</head>
+<body>
+
+<header class="panel">
+  <img class="logo" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCIgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0Ij4KICA8dGl0bGU+R1BULUxpdmUgZGFzaGJvYXJkPC90aXRsZT4KICA8IS0tIEEgbGl2ZSBvcmIgd2F0Y2hlZCBieSB0aGUgdGhyZWUgdGhpbmdzIHRoZSBkYXNoYm9hcmQgdHJhY2tzIGFyb3VuZCBpdDoKICAgICAgIHRoZSBwZXJzb24gKGJsdWUpLCB0aGUgYmFja2VuZCBtb2RlbCAoZ3JlZW4pIGFuZCB0aGUgdG9vbHMgKGFtYmVyKS4gLS0+CiAgPGRlZnM+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9Imljb24tdGlsZSIgeDE9IjAiIHkxPSIwIiB4Mj0iMCIgeTI9IjEiPgogICAgICA8c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiMyYTJhMzAiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMTIxMjE1Ii8+CiAgICA8L2xpbmVhckdyYWRpZW50PgogICAgPHJhZGlhbEdyYWRpZW50IGlkPSJpY29uLW9yYiIgY3g9IjAuMzgiIGN5PSIwLjM0IiByPSIwLjc1Ij4KICAgICAgPHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjZmZiMDhhIi8+CiAgICAgIDxzdG9wIG9mZnNldD0iMC41NSIgc3RvcC1jb2xvcj0iI2YwNzAzYyIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiNjNzQ2MWEiLz4KICAgIDwvcmFkaWFsR3JhZGllbnQ+CiAgPC9kZWZzPgogIDxyZWN0IHdpZHRoPSI2NCIgaGVpZ2h0PSI2NCIgcng9IjE1IiBmaWxsPSJ1cmwoI2ljb24tdGlsZSkiLz4KICA8cmVjdCB4PSIxIiB5PSIxIiB3aWR0aD0iNjIiIGhlaWdodD0iNjIiIHJ4PSIxNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmZmZmZmIiBzdHJva2Utb3BhY2l0eT0iMC4xNiIgc3Ryb2tlLXdpZHRoPSIyIi8+CiAgPGcgZmlsbD0ibm9uZSIgc3Ryb2tlLXdpZHRoPSI2IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHRyYW5zZm9ybT0icm90YXRlKC05MCAzMiAzMikiPgogICAgPGNpcmNsZSBjeD0iMzIiIGN5PSIzMiIgcj0iMjAiIHN0cm9rZT0iIzM5ODdlNSIgc3Ryb2tlLWRhc2hhcnJheT0iMjkuOSA5NS44Ii8+CiAgICA8Y2lyY2xlIGN4PSIzMiIgY3k9IjMyIiByPSIyMCIgc3Ryb2tlPSIjMTk5ZTcwIiBzdHJva2UtZGFzaGFycmF5PSIyOS45IDk1LjgiIHN0cm9rZS1kYXNob2Zmc2V0PSItNDEuOSIvPgogICAgPGNpcmNsZSBjeD0iMzIiIGN5PSIzMiIgcj0iMjAiIHN0cm9rZT0iI2M5ODUwMCIgc3Ryb2tlLWRhc2hhcnJheT0iMjkuOSA5NS44IiBzdHJva2UtZGFzaG9mZnNldD0iLTgzLjgiLz4KICA8L2c+CiAgPGNpcmNsZSBjeD0iMzIiIGN5PSIzMiIgcj0iMTAuNSIgZmlsbD0idXJsKCNpY29uLW9yYikiLz4KPC9zdmc+Cg==" alt="" width="30" height="30">
+  <span class="brand">GPT-Live session</span>
+  <span id="state" class="pill connecting"><i>◌</i><span>waiting</span></span>
+  <span id="clock" class="num">0:00</span>
+  <span class="lamps" id="lamps"></span>
+  <span id="doing"></span>
+  <span class="spacer"></span>
+  <span id="replay" class="badge" hidden></span>
+  <select id="runs" title="Run shown"></select>
+  <span id="link" class="dim" title="Connection to the dashboard server">●</span>
+</header>
+
+<section class="panel" id="timeline">
+  <h2>Last 90 seconds <span id="range"></span></h2>
+  <div id="lanes"></div>
+</section>
+
+<main>
+  <div class="col">
+    <section class="panel"><h2>Session</h2><dl id="session"></dl></section>
+    <section class="panel"><h2>Modes</h2><div id="modes"></div></section>
+    <section class="panel grow big" id="definitions"><h2>Tools <span id="defcount"></span></h2><div class="fill defs" id="defs"></div></section>
+    <section class="panel grow"><h2>Events by type <span id="events"></span></h2><div class="fill"><div class="counts num" id="counts"></div></div></section>
+  </div>
+  <div class="col">
+    <section class="panel grow big"><h2>Event stream <span>newest last</span></h2><div class="fill stream num" id="stream"></div></section>
+    <section class="panel"><h2>Response times <span>seconds</span></h2><div id="times"></div></section>
+    <section class="panel grow"><h2>Tool calls <span id="toolcount"></span></h2><div class="fill" id="toolbox"><table id="tools"></table></div></section>
+  </div>
+  <div class="col">
+    <section class="panel"><h2>Cost <span id="rate"></span></h2><div id="cost"></div></section>
+    <section class="panel"><h2>Reasoning model <span>backend</span></h2><dl id="backend"></dl></section>
+    <section class="panel grow"><h2>Agents <span id="agentcount"></span></h2><div class="fill"><table id="agents"></table></div></section>
+  </div>
+</main>
+
+<div id="empty"></div>
+
+<script>
+const $ = (id) => document.getElementById(id);
+
+// Click a section's title to collapse or expand it. The choice is kept for the next visit.
+const folded = (() => {
+  try { return new Set(JSON.parse(localStorage.getItem("folded") || "[]")); } catch { return new Set(); }
+})();
+for (const section of document.querySelectorAll("section.panel")) {
+  const head = section.querySelector("h2");
+  const key = section.id || head.firstChild.textContent.trim();
+  const apply = () => {
+    section.classList.toggle("collapsed", folded.has(key));
+    head.setAttribute("aria-expanded", String(!folded.has(key)));
+  };
+  const toggle = () => {
+    if (!folded.delete(key)) folded.add(key);
+    try { localStorage.setItem("folded", JSON.stringify([...folded])); } catch { /* private mode */ }
+    apply();
+  };
+  head.tabIndex = 0;
+  head.setAttribute("role", "button");
+  head.title = "Click to collapse or expand";
+  head.addEventListener("click", toggle);
+  head.addEventListener("keydown", (e) => {
+    if (e.key === "Enter" || e.key === " ") { e.preventDefault(); toggle(); }
+  });
+  apply();
+}
+const esc = (v) => String(v ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const int = (n) => (n ?? 0).toLocaleString("en-US");
+const clock = (s) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, "0")}`;
+// Round half up, so $0.1225 reads $0.123 as it does by hand.
+const money = (v) => (v == null ? "n/a" : "$" + (Math.round(v * 1000 + 1e-6) / 1000).toFixed(v < 10 ? 3 : 2));
+const secs = (v) => (v == null ? "–" : v.toFixed(2));
+const ms = (v) => (v == null ? "–" : v >= 1000 ? (v / 1000).toFixed(1) + " s" : v + " ms");
+// Stable opaque label for a run id so the selector does not reveal dates or timestamps.
+function sessionLabel(id) {
+  let h = 0x811c9dc5;
+  const s = String(id ?? "");
+  for (let i = 0; i < s.length; i++) {
+    h = Math.imul(h ^ s.charCodeAt(i), 0x01000193);
+  }
+  h ^= h >>> 16;
+  h = Math.imul(h, 0x85ebca6b);
+  h ^= h >>> 13;
+  h = Math.imul(h, 0xc2b2ae35);
+  h ^= h >>> 16;
+  return "s-" + (h >>> 0).toString(16).padStart(8, "0");
+}
+// Hide date-stamped run folder IDs (including clipped /runs/ prefixes) without altering times, durations, or transcript text.
+const RUN_ID_RE = /\b20\d{6}-\d{6}\b/g;
+const RUN_PATH_PARTIAL_RE = /(\/runs\/)(20\d{6}(?:-\d{0,5})?)(?=…|$|[\s,])/g;
+const maskRunIds = (text) =>
+  String(text ?? "")
+    .replace(RUN_ID_RE, (id) => sessionLabel(id))
+    .replace(RUN_PATH_PARTIAL_RE, (_, prefix, id) => prefix + sessionLabel(id));
+const ACTORS = [["person", "Person"], ["model", "GPT-Live"], ["backend", "Backend"], ["tool", "Tool"]];
+const STATES = { live: ["●", "live"], standby: ["◐", "standby"], connecting: ["◌", "connecting"], closed: ["■", "closed"], failed: ["✕", "failed"], stalled: ["▲", "stalled"] };
+const AGENT = {
+  working: ["▶", "run"], starting: ["▶", "run"], idle: ["✓", "fine"], done: ["✓", "fine"], finished: ["✓", "fine"],
+  failed: ["✕", "bad"], blocked: ["▲", "warn"], "needs input": ["▲", "warn"], interrupted: ["■", "warn"], deleted: ["–", "ok"], unknown: ["?", "ok"],
+};
+
+// Write a panel only when its content changed. Lists stay at the bottom unless scrolled up.
+const shown = {};
+function put(id, html, box) {
+  if (shown[id] === html) return;
+  const scroller = box ? $(box) : null;
+  const pinned = scroller && scroller.scrollTop + scroller.clientHeight >= scroller.scrollHeight - 12;
+  shown[id] = html;
+  $(id).innerHTML = html;
+  if (pinned) scroller.scrollTop = scroller.scrollHeight;
+}
+const rows = (pairs) => pairs.filter(Boolean).map(([k, v, tip]) => `<dt>${k}</dt><dd class="num"${tip ? ` title="${esc(tip)}"` : ""}>${v}</dd>`).join("");
+const none = (text) => `<span class="dim">${text}</span>`;
+
+// A code block from lines of [indent, html].
+const codeBlock = (lines) => `<div class="code">${lines.map(([indent, html]) => `<div style="--i:${indent}">${html}</div>`).join("")}</div>`;
+// Characters that fit on one line of a code block in the Tools column. Measured from the
+// column, because its width follows the window.
+let WIDE = 30, fitted = 0;
+function fitCode() {
+  const box = $("defs"), width = box.clientWidth;
+  if (!width || width === fitted) return; // collapsed or unchanged: keep the last value
+  const probe = document.createElement("div");
+  probe.className = "code";
+  probe.style.cssText = "position:absolute;visibility:hidden;white-space:pre";
+  probe.innerHTML = `<span>${"0".repeat(20)}</span>`;
+  box.append(probe);
+  const text = probe.firstChild.getBoundingClientRect().width, frame = probe.getBoundingClientRect().width - text;
+  probe.remove();
+  fitted = width;
+  WIDE = Math.max(18, Math.floor((width - frame - 2) / (text / 20)));
+}
+// A TypeScript object type as what stands before the braces and its fields.
+function fieldsOf(type) {
+  const open = type.indexOf("{"), close = type.lastIndexOf("}");
+  if (open < 0 || close < open) return null;
+  return { before: type.slice(0, open), fields: type.slice(open + 1, close).split(";").map((f) => f.trim()).filter(Boolean) };
+}
+const tsField = (f) => esc(f).replace(/^([\w?]+):(.*)$/, `$1:<span class="ty">$2</span>`) + ";";
+
+// One tool: its name as a title, then its TypeScript function definition. A definition
+// too long for one line gets a line per parameter and a line per field of what it returns.
+function tsFunction(t) {
+  const title = `<div class="name" title="${esc(t.about)}">${esc(t.name)}</div>`;
+  const head = `<span class="kw">function</span> <b class="fn">${esc(t.name)}</b>(`;
+  if (!t.params) return title + codeBlock([[0, head + "…)"]]);
+  const returns = t.returns || "unknown";
+  const plain = `function ${t.name}(${t.params.map((p) => `${p.name}${p.optional ? "?" : ""}: ${p.type}`).join(", ")}): `;
+  const params = t.params.map((p) =>
+    `<span title="${esc(p.about)}">${esc(p.name)}${p.optional ? "?" : ""}</span>: <span class="ty">${esc(p.type)}</span>`);
+  const inline = !params.length || (plain + returns).length <= WIDE;
+  const lines = inline ? [] : [[0, head], ...params.map((param, i) => [1, param + (i < params.length - 1 ? "," : "")])];
+  // the line the return type starts on
+  const last = inline ? `${head}${params.join(", ")}): ` : "): ";
+  const object = fieldsOf(returns);
+  if (object && ((inline ? plain : "): ") + returns).length > WIDE) {
+    lines.push([0, `${last}<span class="ty">${esc(object.before)}</span>{`], ...object.fields.map((f) => [1, tsField(f)]), [0, "}"]);
+  } else {
+    lines.push([0, `${last}<span class="ty">${esc(returns)}</span>`]);
+  }
+  return title + codeBlock(lines);
+}
+// A named return type, one field per line.
+function tsType(t) {
+  const title = `<div class="name">${esc(t.name)}</div>`;
+  const head = `<span class="kw">type</span> <b class="fn">${esc(t.name)}</b> = `;
+  const object = fieldsOf(t.body);
+  if (!object) return title + codeBlock([[0, `${head}<span class="ty">${esc(t.body)}</span>`]]);
+  return title + codeBlock([[0, `${head}<span class="ty">${esc(object.before)}</span>{`], ...object.fields.map((f) => [1, tsField(f)]), [0, "}"]]);
+}
+
+function context(ratio) {
+  const level = ratio >= 0.95 ? ["critical", " full"] : ratio >= 0.8 ? ["warning", " nearly full"] : ["model", ""];
+  return `<span class="meter" style="--c:var(--${level[0]})"><b style="width:${Math.min(100, ratio * 100)}%"></b></span>${(ratio * 100).toFixed(1)}%${level[1]}`;
+}
+
+function bars(values, actor) {
+  if (!values.length) return "";
+  const top = Math.max(...values), w = 7, gap = 2, h = 22;
+  const marks = values.map((v, i) => {
+    const y = Math.max(2, (v / top) * h);
+    return `<rect x="${i * (w + gap)}" y="${h - y}" width="${w}" height="${y}" rx="2" fill="var(--${actor})"><title>${v.toFixed(2)} s</title></rect>`;
+  });
+  return `<svg width="${values.length * (w + gap)}" height="${h}" role="img" aria-label="recent values">${marks.join("")}</svg>`;
+}
+
+function timeline(tl) {
+  const box = $("lanes"), width = Math.max(300, box.clientWidth), left = 108, lane = 20, gap = 5, top = 2, axis = 25;
+  const span = tl.end - tl.start, x = (t) => left + ((Math.min(t, tl.end) - tl.start) / span) * (width - left - 4);
+  const height = top + ACTORS.length * (lane + gap) + axis;
+  let out = "";
+  const step = 10;
+  for (let t = Math.ceil(tl.start / step) * step; t <= tl.end; t += step) {
+    out += `<line x1="${x(t)}" x2="${x(t)}" y1="${top}" y2="${height - axis}" stroke="var(--grid)"/>`;
+    out += `<text x="${x(t)}" y="${height - 6}" text-anchor="${t >= tl.end ? "end" : t <= tl.start ? "start" : "middle"}">${clock(t)}</text>`;
+  }
+  ACTORS.forEach(([key, name], i) => {
+    const y = top + i * (lane + gap);
+    out += `<rect x="0" y="${y + (lane - 11) / 2}" width="11" height="11" rx="3" fill="var(--${key})"/>`;
+    out += `<text class="name" x="20" y="${y + lane / 2 + 5.5}">${name}</text>`;
+    out += `<rect x="${left}" y="${y}" width="${width - left - 4}" height="${lane}" rx="5" fill="rgba(255,255,255,.045)"/>`;
+    for (const s of tl[key]) {
+      const a = x(s.a), w = Math.max(3, x(s.b) - a - 1);
+      out += `<rect x="${a}" y="${y + 2.5}" width="${w}" height="${lane - 5}" rx="4" fill="var(--${key})"${s.open ? ' opacity=".7"' : ""}>` +
+        `<title>${name} ${s.a.toFixed(1)} to ${s.b.toFixed(1)} s${s.open ? " (running)" : ""}\n${esc(s.text)}</title></rect>`;
+    }
+  });
+  out += `<line x1="${x(tl.now)}" x2="${x(tl.now)}" y1="${top}" y2="${height - axis}" stroke="var(--ink2)"><title>now, ${clock(tl.now)}</title></line>`;
+  return `<svg height="${height}" viewBox="0 0 ${width} ${height}" role="img" aria-label="Who was active over the last 90 seconds">${out}</svg>`;
+}
+
+function render(s) {
+  const empty = $("empty");
+  if (!s.run) {
+    empty.style.display = "grid";
+    empty.innerHTML = `<div>No runs found in<br><code>${esc(s.where || "")}</code><br>Start a session with <code>just agent live</code><br>or play a recorded one with <code>just dash replay</code>.</div>`;
+    return;
+  }
+  empty.style.display = "none";
+  const se = s.session, [icon, word] = STATES[se.state] || STATES.connecting;
+  put("state", `<i>${icon}</i><span>${word}</span>`);
+  $("state").className = "pill " + se.state;
+  $("state").title = maskRunIds(se.error) || (se.state === "stalled" ? `No events for ${Math.round(s.quiet)} s and no close event.` : "");
+  put("clock", clock(se.clock));
+  put("lamps", ACTORS.map(([k, name]) => `<span class="lamp${s.activity[k] ? " on" : ""}" style="--c:var(--${k})"><i></i>${name}</span>`).join(""));
+  put("doing", esc(s.activity.label));
+  $("replay").hidden = !s.replay;
+  if (s.replay) { put("replay", `replay ${s.replay.speed}x`); $("replay").title = `Replay of ${maskRunIds(s.replay.source)}, not a live session`; }
+  const options = `<option value="latest"${want === "latest" ? " selected" : ""}>Newest run${want === "latest" ? ": " + esc(sessionLabel(s.run)) : ""}</option>` +
+    s.runs.map((r) => `<option value="${esc(r)}"${want === r ? " selected" : ""}>${esc(sessionLabel(r))}</option>`).join("");
+  if (document.activeElement !== $("runs")) put("runs", options);
+
+  put("range", `${clock(s.timeline.start)} to ${clock(s.timeline.now)}`);
+  put("lanes", timeline(s.timeline));
+
+  const left = se.limit_seconds ? Math.max(0, se.limit_seconds - se.clock) : null;
+  put("session", rows([
+    ["Live model", esc(se.live_model || "?")],
+    ["Started", se.wall ? new Date(se.wall * 1000).toLocaleTimeString() : none("not recorded")],
+    left != null && ["Time limit", clock(se.limit_seconds) + (se.state === "live" ? `, ${clock(left)} left` : "")],
+    ["Screen frames sent", `${int(se.frames)}${se.fps ? ` <span class="dim">${se.fps}/s</span>` : ""}`],
+    ["Audio received", `${se.audio_seconds.toFixed(1)} s`],
+    (se.context_ratio != null || s.modes.has_config) && ["Context window used", se.context_ratio != null ? context(se.context_ratio) : none("no report yet"), "Share of GPT-Live's context window in use. The server reports it about every 15 seconds."],
+    se.error && ["Error", `<span class="bad">✕</span> ${esc(maskRunIds(se.error))}`, maskRunIds(se.error)],
+  ]));
+
+  const m = s.modes;
+  put("modes", m.has_config ? `<dl>${rows([
+    ["Agent mode", esc(m.agent_mode || "?")],
+    ["Delegation", esc(m.delegation || "?")],
+    ["Input", esc(m.input || "?")],
+    ["Sharing", esc(m.target || "?"), m.target],
+  ])}</dl>` : none("This run was recorded without a config event."));
+
+  // An older running server sends names only. Show those until it restarts.
+  fitCode();
+  const d = m.definitions || {
+    count: m.tools.length, types: [],
+    groups: m.tools.length ? [{ owner: "backend", title: "backend tools", tools: m.tools.map((name) => ({ name, about: "", params: null })),
+      note: "Restart the dashboard server to see parameters and return types." }] : [],
+  };
+  put("defcount", d.count ? `${int(d.count)} functions` : "");
+  put("defs", d.count ? d.groups.map((g) =>
+    `<div class="owner"><i style="background:var(--${g.owner})"></i>${esc(g.title)}</div>` +
+    (g.note ? `<div class="hint">${esc(g.note)}</div>` : "") + g.tools.map(tsFunction).join("")).join("") +
+    (d.types.length ? `<div class="owner"><i></i>return types</div>` + d.types.map(tsType).join("") : "")
+    : none("This run was recorded without a config event."));
+
+  put("events", int(se.events));
+  put("counts", s.counts.map(([name, n]) => `<span title="${esc(name)}">${esc(name)}</span><span>${int(n)}</span>`).join(""));
+
+  const T = [["voice", "Voice reply (lower bound)", "model", "Last transcribed word from the person to the model's first word. The API sends no end of speech event and the transcript can trail the audio, so the true time is this or longer."],
+    ["delegation", "Backend delegation", "backend", "Handoff to the final backend response"],
+    ["tool", "Tool run", "tool", "Tool call to tool result"]];
+  put("times", `<table><colgroup><col><col style="width:64px"><col style="width:78px"><col style="width:78px"><col style="width:38px"><col style="width:140px"></colgroup>
+    <tr><th>Measure</th><th class="r">Last</th><th class="r">Average</th><th class="r">Longest</th><th class="r">n</th><th class="r">Recent</th></tr>` +
+    T.map(([key, name, actor, tip]) => { const v = s.times[key]; return `<tr title="${tip}"><td><span class="dot" style="--c:var(--${actor})"></span>${name}</td>
+      <td class="r num">${secs(v.last)}</td><td class="r num">${secs(v.avg)}</td><td class="r num">${secs(v.max)}</td><td class="r num dim">${v.n}</td><td class="r">${bars(v.recent, actor)}</td></tr>`; }).join("") + "</table>");
+
+  put("toolcount", s.tools.length ? int(s.tools.length) : "");
+  put("tools", `<colgroup><col style="width:60px"><col style="width:178px"><col style="width:28%"><col><col style="width:78px"></colgroup>
+    <tr><th class="r" style="padding-right:12px">At</th><th>Tool</th><th>Arguments</th><th>Result</th><th class="r">Took</th></tr>` +
+    (s.tools.length ? s.tools.map((t) => {
+      const [mark, cls] = t.state === "error" ? ["✕", "bad"] : t.state === "running" ? ["▶", "run"] : t.state === "unfinished" ? ["–", "ok"] : ["✓", "ok"];
+      const args = maskRunIds(t.arguments), result = maskRunIds(t.result);
+      return `<tr class="${t.state}"><td class="r num dim" style="padding-right:12px">${clock(t.t)}</td><td class="mono" title="${esc(t.name)}"><i class="mark ${cls}">${mark}</i>${esc(t.name)}</td>
+        <td class="mono dim" title="${esc(args)}">${esc(args)}</td><td title="${esc(result)}">${t.state === "running" ? none("running") : t.state === "unfinished" ? none("no result before the run ended") : esc(result)}</td><td class="r num">${ms(t.ms)}</td></tr>`;
+    }).join("") : `<tr><td colspan="5" class="dim">No tool calls yet.</td></tr>`), "toolbox");
+
+  const kinds = { person: "Person", model: "GPT-Live", backend: "Backend", tool: "Tool", agent: "Agent", session: "Session", raw: "Server", error: "Error", other: "Other" };
+  put("stream", s.stream.map((e) => {
+    const text = e.kind === "person" || e.kind === "model" ? e.text : maskRunIds(e.text);
+    return `<div class="${e.kind}"><span class="t">${e.t.toFixed(1)}</span><span class="k"><span class="dot" style="--c:${
+      e.kind === "error" ? "var(--critical)" : ["person", "model", "backend", "tool"].includes(e.kind) ? `var(--${e.kind})` : "var(--axis)"}"></span>${kinds[e.kind] || e.kind}</span><span class="x" title="${esc(text)}">${e.kind === "error" ? "✕ " : ""}${esc(text)}${e.meta ? `<i class="m">${esc(e.meta)}</i>` : ""}</span></div>`;
+  }).join(""), "stream");
+
+  const c = s.cost, b = s.backend, share = (v) => (c.total > 0 && v != null ? Math.round((v / c.total) * 100) + "%" : "–");
+  put("rate", c.per_minute != null ? `${money(c.per_minute)} per minute` : "");
+  put("cost", `<div id="total" title="Live plus backend">${money(c.total)}</div>
+    <div class="split" role="img" aria-label="Live ${share(c.live)}, backend ${share(c.backend)}">${
+      c.total > 0 ? `<b style="flex:${Math.max(1, c.live / c.total * 1000)};background:var(--model)" title="GPT-Live ${money(c.live)}, ${share(c.live)}"></b>` +
+        (c.backend ? `<b style="flex:${Math.max(1, c.backend / c.total * 1000)};background:var(--backend)" title="Backend ${money(c.backend)}, ${share(c.backend)}"></b>` : "") : `<b style="flex:1;background:var(--grid)"></b>`}</div>
+    <div class="billing ${c.billing || "none"}" title="GPT-Live bills by the minute: $${(c.active_rate ?? 0.07).toFixed(2)} active with video, $${(c.standby_rate ?? 0.02).toFixed(2)} in standby">${
+      c.billing === "standby" ? `<span class="dot" style="--c:var(--person)"></span>Billing now: standby, $${c.standby_rate.toFixed(2)} a minute`
+      : c.billing === "active" ? `<span class="dot" style="--c:var(--model)"></span>Billing now: active audio + video, $${c.active_rate.toFixed(2)} a minute`
+      : c.billing === undefined ? "" : "Not billing: the session has ended"}</div>
+    <div class="legend num">
+      <span><span class="dot" style="--c:var(--model)"></span>GPT-Live, ${clock(c.seconds)} billed</span><span class="r">${money(c.live)}</span><span class="r dim">${share(c.live)}</span>
+      <span class="dim" style="padding-left:18px">active ${clock(c.active_seconds ?? c.seconds)} at $${(c.active_rate ?? 0.07).toFixed(2)}/min</span><span class="r dim">${money(c.audio + c.video)}</span><span></span>
+      <span class="dim" style="padding-left:18px" title="${c.standby_after ? `Standby starts after ${c.standby_after} quiet seconds` : "Standby is off for this session. Start it with --standby"}">standby ${clock(c.paused_seconds ?? 0)} at $${(c.standby_rate ?? 0.02).toFixed(2)}/min${c.standby_after ? "" : " (off)"}</span><span class="r dim">${money(c.standby)}</span><span></span>
+      <span><span class="dot" style="--c:var(--backend)"></span>Backend, ${int(b.responses)} responses</span><span class="r">${b.priced ? money(c.backend) : none("price unknown")}</span><span class="r dim">${share(c.backend)}</span>
+    </div>${b.priced ? "" : `<div class="dim" style="margin-top:8px">Total leaves out the backend: no price for ${esc(b.model || "an unnamed model")}.</div>`}`);
+
+  const k = b.tokens;
+  put("backend", rows([
+    ["Model", b.model ? esc(b.model) + (b.assumed ? ` <span class="dim">assumed</span>` : "") : none("not recorded")],
+    ["Reasoning effort", b.effort ? esc(b.effort) : none("not recorded")],
+    ["Responses", int(b.responses)],
+    ["Input tokens", int(k.input)],
+    ["read from cache", `${int(k.cached)}${b.cache_hit != null ? ` <span class="dim">${Math.round(b.cache_hit * 100)}%</span>` : ""}`],
+    ["written to cache", int(k.cache_write)],
+    ["Output tokens", int(k.output)],
+    ["of which reasoning", int(k.reasoning)],
+    b.last && ["Last response", `${int(b.last.input)} in, ${int(b.last.output)} out${b.last.cost != null ? ", " + money(b.last.cost) : ""}`],
+  ]));
+
+  const byVoice = s.agents.filter((a) => a.voice).length;
+  put("agentcount", s.agents.length ? `${int(s.agents.length)}${byVoice ? `, ${byVoice} started by voice` : ""}` : "");
+  put("agents", `<colgroup><col><col style="width:136px"></colgroup>` + (s.agents.length ? s.agents.map((a) => {
+    const [mark, cls] = AGENT[a.status] || AGENT.unknown;
+    const detail = maskRunIds(a.detail);
+    const where = maskRunIds([a.kind, a.workspace && "in " + a.workspace, a.model, a.detail].filter(Boolean).join(", "));
+    // Agents started by voice get a second line. The rest keep theirs in the tooltip.
+    return `<tr title="${esc(where)}"><td><b>${esc(a.name)}</b>${a.kind ? `<span class="tag">${esc(a.kind)}</span>` : ""}${a.voice ? `<span class="tag voice">voice</span>` : ""}</td>
+      <td class="r"><i class="mark ${cls}">${mark}</i>${esc(a.status || "unknown")}</td></tr>` +
+      (a.voice && (detail || a.cost != null) ? `<tr title="${esc(where)}"><td class="dim" style="border:0;padding-top:0">${esc(detail)}</td>
+      <td class="r dim num" style="border:0;padding-top:0">${a.cost != null ? money(a.cost) : ""}</td></tr>` : "");
+  }).join("") : `<tr><td colspan="2" class="dim" style="border:0">No agents yet.</td></tr>`));
+}
+
+let source, want = new URLSearchParams(location.search).get("run") || "latest", latest = null;
+function connect() {
+  if (source) source.close();
+  source = new EventSource("/stream?run=" + encodeURIComponent(want));
+  source.onmessage = (e) => { latest = JSON.parse(e.data); $("link").className = "dim"; $("link").title = "Connected to the dashboard server"; render(latest); };
+  source.onerror = () => { $("link").className = "off"; $("link").title = "Dashboard server not reachable. Retrying."; };
+}
+$("runs").onchange = (e) => { want = e.target.value; shown.runs = null; e.target.blur(); connect(); };
+addEventListener("resize", () => { if (latest && latest.run) { shown.lanes = null; render(latest); } });
+connect();
+</script>
+</body>
+</html>
