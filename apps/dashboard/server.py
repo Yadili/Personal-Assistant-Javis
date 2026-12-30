@@ -1,4 +1,4 @@
-"""Serve the GPT-Live dashboard. Standard library only.
+"""Serve the Personal Assistant Javis dashboard. Standard library only.
 
 Display only. It reads the run folders the live app writes and never writes to
 them. The page gets one full snapshot per update over server-sent events.
@@ -262,7 +262,9 @@ def resolve(name, roots):
 
 
 def main():
-    parser = argparse.ArgumentParser(description="GPT-Live dashboard, display only.")
+    parser = argparse.ArgumentParser(
+        description="Personal Assistant Javis dashboard, display only."
+    )
     parser.add_argument("--runs", type=Path, default=RUNS, help="folder of run folders")
     parser.add_argument("--port", type=int, default=8765)
     parser.add_argument("--no-open", action="store_true", help="do not open a browser")

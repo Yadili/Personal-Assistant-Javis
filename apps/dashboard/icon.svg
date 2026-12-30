@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
-  <title>GPT-Live dashboard</title>
+  <title>Personal Assistant Javis dashboard</title>
   <!-- A live orb watched by the three things the dashboard tracks around it:
        the person (blue), the backend model (green) and the tools (amber). -->
   <defs>

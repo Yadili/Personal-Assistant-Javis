@@ -1,4 +1,4 @@
-# GPT-Live dashboard
+# Personal Assistant Javis dashboard
 
 A compact, display-only view of a GPT-Live session while it runs: events, tools, response times, modes, cost and the backend reasoning model. It runs on Linux, Mac and Windows.
 
