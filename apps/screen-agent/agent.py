@@ -308,7 +308,9 @@ async def talk(seconds):
 
 def options():
     """The command line of every mode."""
-    parser = argparse.ArgumentParser()
+    parser = argparse.ArgumentParser(
+        description="Personal Assistant Javis — a voice assistant for macOS."
+    )
     modes = parser.add_subparsers(dest="mode", required=True)
     modes.add_parser("windows")
     modes.add_parser("demo").add_argument("expression", nargs="?", default="37+58")
