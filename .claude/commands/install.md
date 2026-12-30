@@ -1,12 +1,12 @@
 ---
-description: Install the GPT-Live screen agent — macOS prerequisites, uv dependencies, the Calculator helper, API keys, herdr and pi, and offline checks
+description: Install Personal Assistant Javis — macOS prerequisites, uv dependencies, the Calculator helper, API keys, herdr and pi, and offline checks
 ---
 
-# Install GPT-Live Screen Agent
+# Install Personal Assistant Javis
 
 ## Purpose
 
-Set up the GPT-Live screen agent on a Mac: check the tools it needs, install the Python dependencies, the two Swift helpers and the steer CLI, confirm the API keys are set, check herdr and pi for voice-started agents, and run the offline checks. This is an interactive, agentic process — ask the user when choices are needed.
+Set up Personal Assistant Javis on a Mac: check the tools it needs, install the Python dependencies, the two Swift helpers and the steer CLI, confirm the API keys are set, check herdr and pi for voice-started agents, and run the offline checks. This is an interactive, agentic process — ask the user when choices are needed.
 
 ## Variables
 

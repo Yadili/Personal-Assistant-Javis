@@ -1,5 +1,5 @@
 ---
-description: Orient yourself to the GPT-Live screen agent, its herdr and pi agent modes, the dashboard and the Mini workflow.
+description: Orient yourself to Personal Assistant Javis, its herdr and pi agent modes, the dashboard and the Mini workflow.
 ---
 
 # Purpose
