@@ -1,7 +1,7 @@
 set dotenv-load := true
 set dotenv-override := true
 
-# Run GPT-Live on this Mac
+# Run Personal Assistant Javis on this Mac
 mod agent 'just/agent'
 
 # Watch a session in the display-only dashboard

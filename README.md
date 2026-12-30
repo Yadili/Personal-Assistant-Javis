@@ -1,11 +1,10 @@
-# GPT-Live Screen Agent
+# Personal Assistant Javis
 
-> **Lead by voice. Agents do the work.**
-> A GPT-Live 1.2 companion that watches your screen, listens, and runs pi agents and terminals in herdr from what you say.
+Javis is a voice assistant for macOS. Share a window or your display, then ask Javis to explain what you see, save a note, or run a task with pi and herdr.
 
-📺 Watch this video to get the full breakdown of this codebase: **[GPT-Live Screen Agent on YouTube](https://youtu.be/XZcVa0TcgEE)**
+This project is a fork of [IndyDevDan’s GPT-Live Screen Agent](https://github.com/disler/oai-video-agent). [Watch the original walkthrough](https://youtu.be/XZcVa0TcgEE).
 
-Model release from OpenAI: [Introducing GPT-Live-1.2 with full-duplex video](https://openai.com/index/introducing-gpt-live-1-2/)
+Javis uses [GPT-Live 1.2](https://openai.com/index/introducing-gpt-live-1-2/) for voice and video.
 
 <p align="center">
   <a href="https://youtu.be/XZcVa0TcgEE"><img src="images/00_video_agents_hero.webp" alt="Video Agents: a laptop seen from above with two open hands and the OpenAI logo" width="850"></a>
@@ -20,6 +19,13 @@ GPT-Live hears you and sees your screen over WebRTC, but it cannot call your too
 ---
 
 ## Install
+
+Clone this fork and choose one of the installation methods below.
+
+```bash
+git clone https://github.com/Yadili/Personal-Assistant-Javis.git
+cd Personal-Assistant-Javis
+```
 
 ### Agentic Install
 
@@ -331,7 +337,7 @@ just mini deploy                 # sync source to the Mini, install and test
 ## Folder structure
 
 ```
-oai-video-agent/
+Personal-Assistant-Javis/
 ├── README.md                        # this file
 ├── justfile                         # task runner, modules below
 ├── .env.example                     # OPENAI_API_KEY, ELEVENLABS_API_KEY
